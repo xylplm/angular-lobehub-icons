@@ -7,13 +7,17 @@ on:
         description: 'LobHub Icons Version (x.y.z)'     
         required: true
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Setup .npmrc file to publish to npm
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22.x'
           registry-url: 'https://registry.npmjs.org'
@@ -37,7 +41,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add .
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v5
+        uses: peter-evans/create-pull-request@v8
         with:
           title: "[AUTO] LobHub Icons v${{ github.event.inputs.lobehub_version }}"
           body: "Automated changes by GitHub action workflow for LobHub Icons v${{ github.event.inputs.lobehub_version }} integration."
